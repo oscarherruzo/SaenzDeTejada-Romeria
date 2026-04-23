@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bodas — Casa Palacio Sáenz de Tejada</title>
+<meta name="description" content="Bodas únicas en Casa Palacio Sáenz de Tejada. Jardines centenarios, salones señoriales, cocina de autor y alojamiento exclusivo en Andújar, Jaén."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Cormorant:ital,wght@1,400;1,500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="cp-styles.css"/>
+<style>
+.steps-timeline {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  position: relative;
+}
+.steps-timeline::before {
+  content: ''; position: absolute;
+  top: 28px; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold), transparent);
+}
+.step-item {
+  padding: 0 24px 0 0; position: relative;
+}
+.step-num {
+  width: 56px; height: 56px;
+  background: var(--cream); border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: 1.1rem;
+  color: var(--gold); margin-bottom: 20px; position: relative; z-index: 1;
+}
+.step-title {
+  font-family: var(--font-serif); font-size: 1.1rem; font-weight: 500;
+  color: var(--text); margin-bottom: 8px;
+}
+.step-text { font-size: .82rem; line-height: 1.75; color: var(--text-muted); }
+
+.moments-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px;
+}
+.moment-item {
+  position: relative; overflow: hidden; min-height: 400px;
+  cursor: pointer;
+}
+.moment-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .8s var(--ease-out);
+}
+.moment-item:hover img { transform: scale(1.06); }
+.moment-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(12,25,12,.88) 0%, transparent 55%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 36px 36px 32px;
+}
+.moment-title {
+  font-family: var(--font-serif); font-size: 2rem; font-weight: 400;
+  color: var(--white); margin-bottom: 10px;
+}
+.moment-text { font-size: .85rem; line-height: 1.75; color: rgba(250,247,240,.75); max-width: 400px; }
+
+@media(max-width:768px){
+  .steps-timeline { grid-template-columns: 1fr 1fr; }
+  .steps-timeline::before { display: none; }
+  .moments-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav class="cp-nav scrolled" id="cpNav">
+  <a href="index.html" class="cp-nav-logo" style="color:var(--text)">Casa Palacio<span>Sáenz de Tejada</span></a>
+  <ul class="cp-nav-links">
+    <li><a href="celebraciones.html" style="color:var(--text-mid)">Celebraciones</a></li>
+    <li><a href="bodas.html" style="color:var(--green);border-bottom:1px solid var(--gold)">Bodas</a></li>
+    <li><a href="eventos.html" style="color:var(--text-mid)">Eventos Corporativos</a></li>
+    <li><a href="la-casa.html" style="color:var(--text-mid)">La Casa Palacio</a></li>
+    <li><a href="reservas.html" class="cp-nav-cta">Reservas</a></li>
+  </ul>
+  <button class="cp-nav-hamburger" id="navHamburger" aria-label="Menú">
+    <span style="background:var(--text)"></span><span style="background:var(--text)"></span><span style="background:var(--text)"></span>
+  </button>
+</nav>
+<div class="cp-mobile-menu" id="mobileMenu">
+  <button class="cp-mobile-menu-close" id="menuClose">✕</button>
+  <a href="celebraciones.html">Celebraciones</a>
+  <a href="bodas.html">Bodas</a>
+  <a href="eventos.html">Eventos</a>
+  <a href="la-casa.html">La Casa Palacio</a>
+  <a href="reservas.html">Reservas</a>
+</div>
+
+<!-- HERO -->
+<section class="cp-hero" style="min-height:75vh">
+  <div class="cp-hero-bg">
+    <img src="https://casapalaciosaenzdetejada.com/wp-content/uploads/2025/09/480531146_635463165660244_6524124760126773500_n.-copia.jpg" alt="Bodas Casa Palacio"/>
+  </div>
+  <div class="cp-hero-content">
+    <div class="cp-hero-eyebrow reveal">Bodas en Casa Palacio</div>
+    <h1 class="cp-hero-title reveal reveal-d1">El lujo de casarse<br><em>en un lugar que lo tiene todo</em></h1>
+    <p class="cp-hero-sub reveal reveal-d2">Ceremonia, cóctel, banquete y fiesta. Todo en un único y exclusivo escenario en el corazón de Andalucía.</p>
+    <a href="reservas.html" class="btn-primary reveal reveal-d3">Consultar disponibilidad</a>
+  </div>
+  <div class="cp-hero-scroll"><span>Descubrir</span><div class="cp-hero-scroll-line"></div></div>
+</section>
+
+<!-- INTRO -->
+<section style="padding:var(--section-pad) 0;background:var(--cream)">
+  <div class="container">
+    <div style="max-width:700px;margin:0 auto;text-align:center" class="reveal">
+      <div class="section-eyebrow" style="justify-content:center">Una experiencia completa</div>
+      <h2 class="section-title" style="margin-bottom:20px">Imagina dar el <em>"sí quiero"</em></h2>
+      <div class="ornament"><div class="ornament-diamond"></div></div>
+      <p class="section-subtitle" style="text-align:center;margin-bottom:20px">Rodeado de naturaleza, en el jardín centenario de un palacio del siglo XIX, o en uno de nuestros salones señoriales, cargados de historia y elegancia.</p>
+      <p style="font-size:.9rem;line-height:1.85;color:var(--text-muted)">Hasta 200 personas pueden compartir esta experiencia sin que nada pierda intimidad. Nuestro equipo cuida cada detalle para que vuestro día sea exactamente como lo habéis soñado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MOMENTOS -->
+<section style="padding-bottom:var(--section-pad);background:var(--cream)">
+  <div class="container" style="margin-bottom:40px">
+    <div class="section-eyebrow reveal">Los momentos de vuestra boda</div>
+    <h2 class="section-title reveal reveal-d1">Cuatro capítulos<br><em>de un día perfecto</em></h2>
+  </div>
+  <div class="moments-grid">
+    <div class="moment-item reveal">
+      <img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_479-rmaq41pd8bwvyvxlyzu3cauoxicqixmer4zlpfbh6g.webp" alt="Ceremonia"/>
+      <div class="moment-overlay">
+        <div class="moment-title">Ceremonia</div>
+        <p class="moment-text">Entre la quietud de los jardines y la memoria de las paredes centenarias, cada "sí quiero" se envuelve en la belleza del tiempo detenido.</p>
+      </div>
+    </div>
+    <div class="moment-item reveal reveal-d1">
+      <img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_700-rmaq4gqs9ohh4nbrj6c4g722foaly3a457fddup6ew.webp" alt="Cóctel"/>
+      <div class="moment-overlay">
+        <div class="moment-title">Cóctel</div>
+        <p class="moment-text">Después del sí, el murmullo de las copas, las risas al sol, los abrazos sin prisa. El jardín se transforma en un refugio de alegría.</p>
+      </div>
+    </div>
+    <div class="moment-item reveal">
+      <img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_800-1-rmaq4o9hscrrpj0ub9l5055r6r9jno3yu8n982e114.jpg" alt="Banquete"/>
+      <div class="moment-overlay">
+        <div class="moment-title">Banquete</div>
+        <p class="moment-text">Un salón histórico donde el mantel acaricia la porcelana y los centros de mesa respiran elegancia. Hasta 200 personas, sin perder intimidad.</p>
+      </div>
+    </div>
+    <div class="moment-item reveal reveal-d1">
+      <img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_800-rmaq4ylpvj5x98ltmw219kjtpzul0c90jntli3yp4o.webp" alt="Fiesta"/>
+      <div class="moment-overlay">
+        <div class="moment-title">Fiesta</div>
+        <p class="moment-text">Cuando el reloj se olvida… la noche empieza a latir con otra luz. Luces tenues, copas en alto, música envolvente y magia sin fin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COCINA -->
+<div class="feature-row reveal">
+  <div class="feature-row-img">
+    <img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_640-rmaq4fsy2ug6t1d4onxhvpaluaf8qe6dt2rvwkqkl4.jpg" alt="Cocina de autor"/>
+  </div>
+  <div class="feature-row-content">
+    <div class="section-eyebrow">Cocina de autor</div>
+    <h2 class="section-title" style="margin-bottom:16px">Sabores que cuentan <em>vuestra historia</em></h2>
+    <div class="ornament"><div class="ornament-diamond"></div></div>
+    <p style="font-size:.9rem;line-height:1.85;color:var(--text-muted);margin-bottom:12px">Nuestra cocina es un relato: ingredientes de la tierra, técnica precisa y una sensibilidad que convierte cada plato en una pequeña emoción.</p>
+    <p style="font-size:.9rem;line-height:1.85;color:var(--text-muted);margin-bottom:36px">Diseñamos cada menú como quien escribe una carta de amor: a vuestra historia, a vuestros gustos, a vuestra forma de celebrar.</p>
+    <a href="reservas.html" class="btn-primary">Pedir información de menús</a>
+  </div>
+</div>
+
+<!-- HABITACIONES -->
+<div class="feature-row feature-row--reverse reveal">
+  <div class="feature-row-img">
+    <img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_745-rmaq4homgiirg9aedoqr0otj125z5sduhc2uv4ns8o.webp" alt="Suite nupcial"/>
+  </div>
+  <div class="feature-row-content feature-row-content--dark">
+    <div class="section-eyebrow" style="color:var(--gold-light)">Alojamiento exclusivo</div>
+    <h2 class="section-title section-title--light" style="margin-bottom:16px">Un despertar <em>lleno de historia</em></h2>
+    <div class="ornament"><div class="ornament-diamond"></div></div>
+    <p style="font-size:.9rem;line-height:1.85;color:rgba(250,247,240,.65);margin-bottom:36px">Al final del día, la calma. Contamos con alojamiento exclusivo para que los más cercanos descansen sin prisas. Y para vosotros, la suite nupcial: un despertar distinto, lleno de ecos dulces del día anterior.</p>
+    <a href="reservas.html" class="btn-outline btn-outline--light">Consultar alojamiento</a>
+  </div>
+</div>
+
+<!-- TIMELINE DE BODAS -->
+<section style="padding:var(--section-pad) 0;background:var(--cream-dark)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:64px" class="reveal">
+      <div class="section-eyebrow" style="justify-content:center">El proceso</div>
+      <h2 class="section-title">Cómo organizamos <em>vuestra boda</em></h2>
+    </div>
+    <div class="steps-timeline">
+      <div class="step-item reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Primera consulta</div>
+        <p class="step-text">Nos contáis vuestros sueños. Sin compromiso, sin prisas. Solo escuchamos y os orientamos.</p>
+      </div>
+      <div class="step-item reveal reveal-d1">
+        <div class="step-num">02</div>
+        <div class="step-title">Visita al palacio</div>
+        <p class="step-text">Os mostramos cada rincón, cada salón, cada jardín. Para que os enamoréis en persona.</p>
+      </div>
+      <div class="step-item reveal reveal-d2">
+        <div class="step-num">03</div>
+        <div class="step-title">Propuesta a medida</div>
+        <p class="step-text">Diseñamos una propuesta personalizada: menú, espacios, logística. Adaptado a vosotros.</p>
+      </div>
+      <div class="step-item reveal reveal-d3">
+        <div class="step-num">04</div>
+        <div class="step-title">Vuestro gran día</div>
+        <p class="step-text">Nuestro equipo se ocupa de todo. Vosotros solo tenéis que disfrutar cada momento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <div class="section-eyebrow reveal" style="justify-content:center;color:var(--gold-light)">Reserva tu fecha</div>
+  <h2 class="section-title section-title--light reveal reveal-d1" style="margin-bottom:20px">¿Queréis casaros en <em>Casa Palacio?</em></h2>
+  <p style="font-family:var(--font-serif);font-style:italic;color:rgba(250,247,240,.7);font-size:1.1rem;margin-bottom:40px;max-width:500px;margin-inline:auto" class="reveal reveal-d2">Consultad disponibilidad y comenzad a hacer realidad el día más especial de vuestra vida.</p>
+  <a href="reservas.html" class="btn-primary reveal reveal-d3" style="background:var(--gold);color:var(--green)">Consultar disponibilidad</a>
+</div>
+
+<footer class="cp-footer">
+  <div class="container">
+    <div class="cp-footer-grid">
+      <div>
+        <div class="cp-footer-logo">Casa Palacio<span>Sáenz de Tejada</span></div>
+        <p class="cp-footer-tagline">"Hay celebraciones que solo se viven una vez, y merecen ser perfectas."</p>
+        <div class="cp-footer-social">
+          <a href="https://www.facebook.com/CasaSaenzdeTejadaEventos" target="_blank" title="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="https://www.instagram.com/casapalacio_saenzdetejada/" target="_blank" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div class="cp-footer-col"><div class="cp-footer-col-title">Eventos</div><ul><li><a href="bodas.html">Bodas</a></li><li><a href="celebraciones.html">Celebraciones</a></li><li><a href="eventos.html">Eventos Corporativos</a></li></ul></div>
+      <div class="cp-footer-col"><div class="cp-footer-col-title">El Palacio</div><ul><li><a href="la-casa.html">La Casa Palacio</a></li><li><a href="blog.html">Blog</a></li><li><a href="reservas.html">Info y Reservas</a></li></ul></div>
+      <div class="cp-footer-col"><div class="cp-footer-col-title">Contacto</div><ul><li><a href="reservas.html">Consultar disponibilidad</a></li><li><a href="https://www.instagram.com/casapalacio_saenzdetejada/" target="_blank">@casapalacio_saenzdetejada</a></li><li><a>Andújar, Jaén</a></li></ul></div>
+    </div>
+    <div class="cp-footer-bottom"><span>© 2026 Casa Palacio Sáenz de Tejada</span><span>Andújar · Jaén · Sierra Morena</span></div>
+  </div>
+</footer>
+<script>
+const nav=document.getElementById('cpNav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>10),{passive:true});
+document.getElementById('navHamburger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.add('open'));
+document.getElementById('menuClose').addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open'));
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

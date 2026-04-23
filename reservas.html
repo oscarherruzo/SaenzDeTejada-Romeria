@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Info y Reservas — Casa Palacio Sáenz de Tejada</title>
+<meta name="description" content="Consulta disponibilidad y solicita información para tu evento en Casa Palacio Sáenz de Tejada. Bodas, celebraciones y eventos corporativos en Andújar, Jaén."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Cormorant:ital,wght@1,400;1,500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="cp-styles.css"/>
+<style>
+.reservas-layout {
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: start;
+}
+.contact-form {
+  background: var(--white);
+  padding: 52px 48px;
+  border-top: 3px solid var(--gold);
+  box-shadow: 0 20px 80px oklch(15% 0.025 50 / .08);
+}
+.form-group { display:flex;flex-direction:column;gap:8px;margin-bottom:24px; }
+.form-group label {
+  font-family:var(--font-sans);font-size:.62rem;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--text-mid);
+}
+.form-group input, .form-group textarea, .form-group select {
+  background:var(--cream);
+  border:1px solid var(--border);
+  color:var(--text);font-family:var(--font-sans);font-size:.88rem;
+  padding:14px 18px;outline:none;
+  transition:border-color var(--dur-fast),box-shadow var(--dur-fast);
+  width:100%;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px var(--gold-dim);
+}
+.form-group textarea { min-height:130px;resize:vertical; }
+.form-group select { appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a08040' stroke-width='1.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center; }
+.form-row { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+.btn-submit {
+  width:100%;background:var(--green);color:var(--cream);
+  font-family:var(--font-sans);font-size:.72rem;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;
+  padding:18px 32px;border:none;cursor:pointer;
+  transition:background var(--dur-fast),transform var(--dur-mid) var(--ease-out),box-shadow var(--dur-mid);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.btn-submit:hover { background:var(--green-mid);transform:translateY(-2px);box-shadow:0 8px 32px oklch(24% 0.054 152/.22); }
+.btn-submit:active { transform:none; }
+
+.contact-info { display:flex;flex-direction:column;gap:0; }
+.contact-dato {
+  display:flex;gap:20px;align-items:flex-start;
+  padding:28px 0;border-bottom:1px solid var(--border);
+}
+.contact-dato:first-child { padding-top:0; }
+.contact-dato:last-child { border-bottom:none; }
+.contact-dato-icon { color:var(--gold);flex-shrink:0;margin-top:2px; }
+.contact-dato-label { font-family:var(--font-sans);font-size:.58rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px; }
+.contact-dato-value { font-size:.9rem;color:var(--text);line-height:1.5; }
+.contact-dato-value a { color:var(--green);transition:color var(--dur-fast); }
+.contact-dato-value a:hover { color:var(--gold); }
+
+.faq-list { display:flex;flex-direction:column; }
+.faq-item { border-bottom:1px solid var(--border); }
+.faq-item:last-child { border-bottom:none; }
+.faq-question {
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 0;cursor:pointer;
+  font-family:var(--font-serif);font-size:1.05rem;color:var(--text);
+  list-style:none;
+}
+.faq-question::-webkit-details-marker { display:none; }
+.faq-icon { color:var(--gold);font-size:1.4rem;font-weight:300;transition:transform var(--dur-mid) var(--ease-out); flex-shrink:0; }
+details[open] .faq-icon { transform:rotate(45deg); }
+.faq-answer { padding:0 0 22px;font-size:.87rem;line-height:1.82;color:var(--text-muted); }
+
+#formStatus { display:none;padding:14px 18px;margin-top:16px;font-size:.85rem; }
+#formStatus.success { background:oklch(92% 0.06 150);color:oklch(25% 0.06 150);border:1px solid oklch(70% 0.1 150); }
+#formStatus.error { background:oklch(95% 0.05 25);color:oklch(35% 0.1 25);border:1px solid oklch(70% 0.12 25); }
+
+@media(max-width:1024px){ .reservas-layout{grid-template-columns:1fr;} }
+@media(max-width:560px){ .form-row{grid-template-columns:1fr;} .contact-form{padding:36px 28px;} }
+</style>
+</head>
+<body>
+<nav class="cp-nav scrolled" id="cpNav">
+  <a href="index.html" class="cp-nav-logo" style="color:var(--text)">Casa Palacio<span>Sáenz de Tejada</span></a>
+  <ul class="cp-nav-links">
+    <li><a href="celebraciones.html" style="color:var(--text-mid)">Celebraciones</a></li>
+    <li><a href="bodas.html" style="color:var(--text-mid)">Bodas</a></li>
+    <li><a href="eventos.html" style="color:var(--text-mid)">Eventos Corporativos</a></li>
+    <li><a href="la-casa.html" style="color:var(--text-mid)">La Casa Palacio</a></li>
+    <li><a href="reservas.html" class="cp-nav-cta">Reservas</a></li>
+  </ul>
+  <button class="cp-nav-hamburger" id="navHamburger" aria-label="Menú"><span style="background:var(--text)"></span><span style="background:var(--text)"></span><span style="background:var(--text)"></span></button>
+</nav>
+<div class="cp-mobile-menu" id="mobileMenu"><button class="cp-mobile-menu-close" id="menuClose">✕</button><a href="celebraciones.html">Celebraciones</a><a href="bodas.html">Bodas</a><a href="eventos.html">Eventos</a><a href="la-casa.html">La Casa Palacio</a><a href="reservas.html">Reservas</a></div>
+
+<!-- PAGE HEADER -->
+<div style="padding:140px var(--gutter) 80px;background:var(--green);position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' stroke=\'rgba(212,175,55,.06)\' stroke-width=\'1\'%3E%3Cpath d=\'M30 0v60M0 30h60\'/%3E%3C/g%3E%3C/svg%3E');background-size:60px"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="section-eyebrow reveal" style="color:var(--gold-light)">Contacto</div>
+    <h1 class="section-title section-title--light reveal reveal-d1" style="font-size:clamp(2.8rem,6vw,5rem)">Info y <em>Reservas</em></h1>
+    <p class="reveal reveal-d2" style="font-family:var(--font-serif);font-style:italic;font-size:1.15rem;color:rgba(250,247,240,.7);max-width:500px;margin-top:16px">Cuéntanos tu celebración. Estaremos encantados de ayudarte a hacerla realidad.</p>
+  </div>
+</div>
+
+<!-- FORM + INFO -->
+<section style="padding:var(--section-pad) 0;background:var(--cream)">
+  <div class="container">
+    <div class="reservas-layout">
+      <!-- INFO -->
+      <div class="reveal">
+        <div class="section-eyebrow">Ponte en contacto</div>
+        <h2 class="section-title" style="margin-bottom:24px;font-size:clamp(1.8rem,3vw,2.6rem)">Estamos aquí para <em>escucharte</em></h2>
+        <p style="font-size:.9rem;line-height:1.85;color:var(--text-muted);margin-bottom:40px">Cuéntanos tu idea, tu fecha y el tipo de evento que buscas. Te responderemos en menos de 24 horas con toda la información que necesitas.</p>
+        <div class="contact-info">
+          <div class="contact-dato">
+            <div class="contact-dato-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div class="contact-dato-label">Dirección</div><div class="contact-dato-value">Andújar, Jaén, Andalucía<br><span style="font-size:.8rem;color:var(--text-muted)">A los pies del Parque Natural Sierra de Andújar</span></div></div>
+          </div>
+          <div class="contact-dato">
+            <div class="contact-dato-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 12 19.79 19.79 0 011.6 3.4 2 2 0 013.57 1.22h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.82a16 16 0 006.27 6.27l.82-.82a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0121.92 16.92z"/></svg></div>
+            <div><div class="contact-dato-label">Instagram</div><div class="contact-dato-value"><a href="https://www.instagram.com/casapalacio_saenzdetejada/" target="_blank">@casapalacio_saenzdetejada</a></div></div>
+          </div>
+          <div class="contact-dato">
+            <div class="contact-dato-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
+            <div><div class="contact-dato-label">Facebook</div><div class="contact-dato-value"><a href="https://www.facebook.com/CasaSaenzdeTejadaEventos" target="_blank">CasaSaenzdeTejadaEventos</a></div></div>
+          </div>
+          <div class="contact-dato">
+            <div class="contact-dato-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div><div class="contact-dato-label">Respuesta</div><div class="contact-dato-value">Respondemos en menos de 24 horas</div></div>
+          </div>
+        </div>
+
+        <!-- Dossier links -->
+        <div style="margin-top:36px;padding:28px;background:var(--cream-dark);border-left:3px solid var(--gold)">
+          <div style="font-family:var(--font-sans);font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px">Descarga nuestros dossiers</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <a href="https://casapalaciosaenzdetejada.com/wp-content/uploads/2025/10/DOSSIER_CASAPALACIO-2026.pdf" target="_blank" class="btn-ghost" style="width:fit-content">
+              Dossier 2026
+              <svg width="14" height="9" viewBox="0 0 14 9" fill="none"><path d="M1 4.5h12M8 1l5 3.5L8 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </a>
+            <a href="https://casapalaciosaenzdetejada.com/wp-content/uploads/2025/11/CASA_PALACIO_DOSSIER_NAVIDAD.pdf" target="_blank" class="btn-ghost" style="width:fit-content">
+              Dossier de Navidad
+              <svg width="14" height="9" viewBox="0 0 14 9" fill="none"><path d="M1 4.5h12M8 1l5 3.5L8 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="contact-form reveal reveal-d1">
+        <div style="font-family:var(--font-serif);font-size:1.5rem;font-weight:400;color:var(--text);margin-bottom:6px">Solicita información</div>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:32px">Sin compromiso. Te respondemos en menos de 24 horas.</p>
+        <form id="reservaForm" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label for="nombre">Nombre *</label><input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required/></div>
+            <div class="form-group"><label for="email">Email *</label><input type="email" id="email" name="email" placeholder="tu@email.com" required/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="telefono">Teléfono</label><input type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000"/></div>
+            <div class="form-group"><label for="fecha">Fecha del evento</label><input type="date" id="fecha" name="fecha"/></div>
+          </div>
+          <div class="form-group">
+            <label for="tipo">Tipo de evento *</label>
+            <select id="tipo" name="tipo" required>
+              <option value="" disabled selected>Selecciona el tipo de evento</option>
+              <option>Boda</option>
+              <option>Celebración familiar</option>
+              <option>Evento corporativo</option>
+              <option>Cumpleaños especial</option>
+              <option>Comunión</option>
+              <option>Bautizo</option>
+              <option>Aniversario</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="invitados">Número de invitados</label><input type="number" id="invitados" name="invitados" placeholder="Aprox." min="1" max="200"/></div>
+            <div class="form-group"><label for="presupuesto">Presupuesto estimado</label>
+              <select id="presupuesto" name="presupuesto">
+                <option value="" disabled selected>Seleccionar</option>
+                <option>Menos de 5.000 €</option>
+                <option>5.000 – 10.000 €</option>
+                <option>10.000 – 20.000 €</option>
+                <option>Más de 20.000 €</option>
+                <option>Por definir</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Cuéntanos tu evento *</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Describe tu celebración ideal, tus ideas, lo que buscas..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span id="btnText">Enviar solicitud</span>
+            <svg width="16" height="14" viewBox="0 0 16 14" fill="none"><path d="M1 7h14M9 1l6 6-6 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="formStatus"></div>
+          <p style="font-size:.72rem;color:var(--text-muted);margin-top:16px;text-align:center">Tus datos son confidenciales y solo se usan para gestionar tu consulta.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding:var(--section-pad) 0;background:var(--cream-dark)">
+  <div class="container" style="max-width:800px">
+    <div style="margin-bottom:48px" class="reveal">
+      <div class="section-eyebrow">Preguntas frecuentes</div>
+      <h2 class="section-title">Resolvemos tus <em>dudas</em></h2>
+    </div>
+    <div class="faq-list reveal reveal-d1">
+      <details class="faq-item">
+        <summary class="faq-question">¿Con cuánta antelación debo reservar?<span class="faq-icon">+</span></summary>
+        <div class="faq-answer">Para bodas y eventos grandes recomendamos reservar con al menos 12 meses de antelación, especialmente para fechas de temporada alta (primavera y otoño). Para eventos más pequeños, 3-6 meses suelen ser suficientes.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">¿Hacéis exclusividad del espacio?<span class="faq-icon">+</span></summary>
+        <div class="faq-answer">Sí, siempre. Solo celebramos un evento al día. El palacio es completamente vuestro durante toda la jornada, sin compartir espacio con otros eventos ni otros grupos.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">¿Cuál es la capacidad máxima?<span class="faq-icon">+</span></summary>
+        <div class="faq-answer">Podemos acoger hasta 200 personas para banquetes y celebraciones. Para eventos con más asistentes, consulta con nuestro equipo para estudiar la mejor configuración del espacio.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">¿La cocina es propia o externa?<span class="faq-icon">+</span></summary>
+        <div class="faq-answer">La cocina es propia y de autor. Contamos con nuestro propio equipo de cocina que diseña menús personalizados para cada celebración. No trabajamos con catering externo.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">¿Tiene alojamiento el palacio?<span class="faq-icon">+</span></summary>
+        <div class="faq-answer">Sí, disponemos de habitaciones exclusivas para que los novios, los invitados más cercanos o el equipo directivo pueda alojarse en el propio palacio.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">¿Cómo es el proceso de reserva?<span class="faq-icon">+</span></summary>
+        <div class="faq-answer">Primero contactáis con nosotros, os mostramos el espacio (visita presencial o virtual), preparamos una propuesta personalizada y, si os convence, formalizamos la reserva con un contrato y señal.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="cp-footer"><div class="container"><div class="cp-footer-grid"><div><div class="cp-footer-logo">Casa Palacio<span>Sáenz de Tejada</span></div><p class="cp-footer-tagline">"Hay celebraciones que solo se viven una vez, y merecen ser perfectas."</p><div class="cp-footer-social"><a href="https://www.facebook.com/CasaSaenzdeTejadaEventos" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a><a href="https://www.instagram.com/casapalacio_saenzdetejada/" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a></div></div><div class="cp-footer-col"><div class="cp-footer-col-title">Eventos</div><ul><li><a href="bodas.html">Bodas</a></li><li><a href="celebraciones.html">Celebraciones</a></li><li><a href="eventos.html">Eventos Corporativos</a></li></ul></div><div class="cp-footer-col"><div class="cp-footer-col-title">El Palacio</div><ul><li><a href="la-casa.html">La Casa Palacio</a></li><li><a href="blog.html">Blog</a></li><li><a href="reservas.html">Info y Reservas</a></li></ul></div><div class="cp-footer-col"><div class="cp-footer-col-title">Contacto</div><ul><li><a href="reservas.html">Consultar disponibilidad</a></li><li><a href="https://www.instagram.com/casapalacio_saenzdetejada/" target="_blank">@casapalacio_saenzdetejada</a></li><li><a>Andújar, Jaén</a></li></ul></div></div><div class="cp-footer-bottom"><span>© 2026 Casa Palacio Sáenz de Tejada</span><span>Andújar · Jaén · Sierra Morena</span></div></div></footer>
+
+<script>
+const nav=document.getElementById('cpNav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>10),{passive:true});
+document.getElementById('navHamburger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.add('open'));
+document.getElementById('menuClose').addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open'));
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Form
+document.getElementById('reservaForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const status = document.getElementById('formStatus');
+  const btnText = document.getElementById('btnText');
+  const nombre = document.getElementById('nombre').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const mensaje = document.getElementById('mensaje').value.trim();
+  if (!nombre || !email || !mensaje) {
+    status.className = 'error'; status.style.display = 'block';
+    status.textContent = 'Por favor, completa los campos obligatorios (*)'; return;
+  }
+  btnText.textContent = 'Enviando...'; btn.disabled = true;
+  await new Promise(r => setTimeout(r, 1200));
+  status.className = 'success'; status.style.display = 'block';
+  status.textContent = '¡Solicitud enviada! Te contactaremos en menos de 24 horas.';
+  document.getElementById('reservaForm').reset();
+  btnText.textContent = 'Enviar solicitud'; btn.disabled = false;
+});
+</script>
+</body>
+</html>

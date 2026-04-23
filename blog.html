@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Blog — Casa Palacio Sáenz de Tejada</title>
+<meta name="description" content="Blog de Casa Palacio Sáenz de Tejada. Bodas, celebraciones, eventos corporativos y gastronomía en Andújar, Jaén."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Cormorant:ital,wght@1,400;1,500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="cp-styles.css"/>
+<style>
+.blog-hero-post {
+  display:grid;grid-template-columns:1.4fr 1fr;gap:0;min-height:520px;
+  margin-bottom:4px;overflow:hidden;
+}
+.blog-hero-img { overflow:hidden;position:relative; }
+.blog-hero-img img { width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out); }
+.blog-hero-post:hover .blog-hero-img img { transform:scale(1.04); }
+.blog-hero-content {
+  background:var(--green);padding:64px 56px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.blog-hero-cat { font-family:var(--font-sans);font-size:.6rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-light);margin-bottom:16px; }
+.blog-hero-title { font-family:var(--font-serif);font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:400;color:var(--cream);line-height:1.2;margin-bottom:16px; }
+.blog-hero-excerpt { font-size:.87rem;line-height:1.82;color:rgba(250,247,240,.65);margin-bottom:32px; }
+.blog-hero-date { font-family:var(--font-sans);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,247,240,.4); }
+
+.blog-filters {
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:48px;
+}
+.blog-filter {
+  font-family:var(--font-sans);font-size:.62rem;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text-muted);background:transparent;
+  border:1px solid var(--border);padding:8px 18px;cursor:pointer;
+  transition:all var(--dur-fast);
+}
+.blog-filter.active, .blog-filter:hover {
+  color:var(--green);background:oklch(24% 0.054 152 / .08);
+  border-color:var(--green);
+}
+
+.blog-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:40px; }
+.blog-article { display:flex;flex-direction:column; }
+.blog-article-img { aspect-ratio:3/2;overflow:hidden;margin-bottom:20px; }
+.blog-article-img img { width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out); }
+.blog-article:hover .blog-article-img img { transform:scale(1.05); }
+.blog-article-cat { font-family:var(--font-sans);font-size:.58rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px; }
+.blog-article-title { font-family:var(--font-serif);font-size:1.15rem;font-weight:400;line-height:1.35;color:var(--text);margin-bottom:10px;transition:color var(--dur-fast); }
+.blog-article:hover .blog-article-title { color:var(--green); }
+.blog-article-excerpt { font-size:.82rem;line-height:1.75;color:var(--text-muted);margin-bottom:16px;flex:1; }
+.blog-article-meta { font-family:var(--font-sans);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);display:flex;align-items:center;gap:8px; }
+.blog-article-meta::before { content:'';display:block;width:16px;height:1px;background:var(--gold); }
+
+@media(max-width:1024px){ .blog-hero-post{grid-template-columns:1fr;min-height:auto;} .blog-hero-content{padding:40px 36px;} .blog-grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:640px){ .blog-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<nav class="cp-nav scrolled" id="cpNav">
+  <a href="index.html" class="cp-nav-logo" style="color:var(--text)">Casa Palacio<span>Sáenz de Tejada</span></a>
+  <ul class="cp-nav-links">
+    <li><a href="celebraciones.html" style="color:var(--text-mid)">Celebraciones</a></li>
+    <li><a href="bodas.html" style="color:var(--text-mid)">Bodas</a></li>
+    <li><a href="eventos.html" style="color:var(--text-mid)">Eventos Corporativos</a></li>
+    <li><a href="la-casa.html" style="color:var(--text-mid)">La Casa Palacio</a></li>
+    <li><a href="reservas.html" class="cp-nav-cta">Reservas</a></li>
+  </ul>
+  <button class="cp-nav-hamburger" id="navHamburger" aria-label="Menú"><span style="background:var(--text)"></span><span style="background:var(--text)"></span><span style="background:var(--text)"></span></button>
+</nav>
+<div class="cp-mobile-menu" id="mobileMenu"><button class="cp-mobile-menu-close" id="menuClose">✕</button><a href="celebraciones.html">Celebraciones</a><a href="bodas.html">Bodas</a><a href="eventos.html">Eventos</a><a href="la-casa.html">La Casa Palacio</a><a href="reservas.html">Reservas</a></div>
+
+<!-- PAGE HEADER -->
+<div style="padding:140px var(--gutter) 60px;background:var(--cream-dark);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="section-eyebrow reveal">Nuestras historias</div>
+    <h1 class="section-title reveal reveal-d1" style="font-size:clamp(2.8rem,6vw,5rem)">El blog de <em>Casa Palacio</em></h1>
+    <p class="reveal reveal-d2" style="font-family:var(--font-serif);font-style:italic;font-size:1.1rem;color:var(--text-muted);max-width:500px;margin-top:16px">Bodas, celebraciones, gastronomía y los secretos de un palacio con historia.</p>
+  </div>
+</div>
+
+<!-- FEATURED POST -->
+<section style="padding:var(--section-pad) 0 0;background:var(--cream)">
+  <div class="container" style="margin-bottom:40px">
+    <div class="section-eyebrow reveal">Artículo destacado</div>
+  </div>
+  <a href="https://www.casapalaciosaenzdetejada.com/boda-primavera-casa-palacio-andujar/" target="_blank" class="blog-hero-post container reveal" style="text-decoration:none;cursor:pointer">
+    <div class="blog-hero-img">
+      <img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2026/03/CASA-PALACIO-SAENZ-DE-TEJADA_SOCIAL-MEDIA-840x1050.jpg" alt="Boda de primavera"/>
+    </div>
+    <div class="blog-hero-content">
+      <div class="blog-hero-cat">Bodas · Marzo 2026</div>
+      <h2 class="blog-hero-title">Una boda de primavera en Casa Palacio Sáenz de Tejada: historia, naturaleza y cocina de autor en perfecta armonía</h2>
+      <p class="blog-hero-excerpt">La primavera en Casa Palacio es un espectáculo natural. Los jardines centenarios en flor, la brisa suave de Sierra Morena y la luz dorada de Andalucía convierten cualquier boda en una experiencia sensorial única...</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+        <span class="btn-outline" style="font-size:.62rem;padding:10px 22px">Leer artículo completo</span>
+        <span class="blog-hero-date">Marzo 2026</span>
+      </div>
+    </div>
+  </a>
+</section>
+
+<!-- BLOG GRID -->
+<section style="padding:var(--section-pad) 0;background:var(--cream)">
+  <div class="container">
+    <!-- Filters -->
+    <div class="blog-filters reveal" id="blogFilters">
+      <button class="blog-filter active" data-cat="todos">Todos</button>
+      <button class="blog-filter" data-cat="bodas">Bodas</button>
+      <button class="blog-filter" data-cat="gastronomia">Gastronomía</button>
+      <button class="blog-filter" data-cat="corporativo">Eventos Corporativos</button>
+      <button class="blog-filter" data-cat="espacio">El Espacio</button>
+    </div>
+
+    <div class="blog-grid" id="blogGrid">
+
+      <a href="https://www.casapalaciosaenzdetejada.com/bodas-en-andujar/" target="_blank" class="blog-article reveal" data-cat="bodas">
+        <div class="blog-article-img"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2025/10/Bodas-con-elegancia-y-personalidad-840x1050.jpg" alt="Bodas con elegancia"/></div>
+        <div class="blog-article-cat">Bodas</div>
+        <h3 class="blog-article-title">Bodas con elegancia y personalidad en Andújar</h3>
+        <p class="blog-article-excerpt">Cada boda en Casa Palacio es un universo único. Te contamos cómo personalizamos cada detalle para que sea irrepetible.</p>
+        <div class="blog-article-meta">Octubre 2025</div>
+      </a>
+
+      <a href="https://www.casapalaciosaenzdetejada.com/bodas-en-andujar-2026/" target="_blank" class="blog-article reveal reveal-d1" data-cat="bodas">
+        <div class="blog-article-img"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2025/10/Bodas-en-Andujar_2026-840x1050.jpg" alt="Bodas 2026"/></div>
+        <div class="blog-article-cat">Bodas</div>
+        <h3 class="blog-article-title">Bodas en Andújar 2026: el año de tu gran historia</h3>
+        <p class="blog-article-excerpt">2026 se presenta como un año lleno de bodas especiales en Casa Palacio. Descubre por qué cada vez más parejas nos eligen.</p>
+        <div class="blog-article-meta">Octubre 2025</div>
+      </a>
+
+      <a href="https://www.casapalaciosaenzdetejada.com/blog-espacios-profesionales-eventos-corporativos-jaen/" target="_blank" class="blog-article reveal reveal-d2" data-cat="corporativo">
+        <div class="blog-article-img"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2025/07/unnamed-1-840x1050.png" alt="Eventos corporativos Jaén"/></div>
+        <div class="blog-article-cat">Eventos Corporativos</div>
+        <h3 class="blog-article-title">Espacios profesionales para eventos corporativos en Jaén</h3>
+        <p class="blog-article-excerpt">Cuando el entorno inspira: por qué cada vez más empresas eligen espacios singulares para sus eventos.</p>
+        <div class="blog-article-meta">Julio 2025</div>
+      </a>
+
+      <a href="https://www.casapalaciosaenzdetejada.com/blog-bodas-al-aire-libre-finca-andujar/" target="_blank" class="blog-article reveal" data-cat="bodas">
+        <div class="blog-article-img"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2025/10/Bodas-al-aire-libre-en-una-finca-unica-de-Andujar-840x1050.jpg" alt="Bodas al aire libre"/></div>
+        <div class="blog-article-cat">Bodas</div>
+        <h3 class="blog-article-title">Bodas al aire libre en una finca única en Andújar</h3>
+        <p class="blog-article-excerpt">Nuestros jardines centenarios como escenario de ceremonia. Todo lo que necesitas saber para una boda al aire libre perfecta.</p>
+        <div class="blog-article-meta">Octubre 2025</div>
+      </a>
+
+      <a href="https://www.casapalaciosaenzdetejada.com/como-elegir-el-lugar-perfecto-para-tu-boda-5-razones-para-apostar-por-un-palacio-con-historias/" target="_blank" class="blog-article reveal reveal-d1" data-cat="bodas">
+        <div class="blog-article-img"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2025/04/WhatsApp-Image-2025-05-07-at-17.43.52-840x1050.jpeg" alt="Elegir lugar para boda"/></div>
+        <div class="blog-article-cat">Bodas · Consejos</div>
+        <h3 class="blog-article-title">Cómo elegir el lugar perfecto para tu boda: 5 razones para apostar por un palacio</h3>
+        <p class="blog-article-excerpt">Guía práctica para tomar la decisión más importante de la planificación de tu boda: el espacio.</p>
+        <div class="blog-article-meta">Mayo 2025</div>
+      </a>
+
+      <a href="https://www.casapalaciosaenzdetejada.com/la-cocina-de-autor-que-da-alma-a-cada-celebracion-en-jaen/" target="_blank" class="blog-article reveal reveal-d2" data-cat="gastronomia">
+        <div class="blog-article-img"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2025/04/WhatsApp-Image-2025-05-07-at-17.43.52-1-840x1050.jpeg" alt="Cocina de autor"/></div>
+        <div class="blog-article-cat">Gastronomía</div>
+        <h3 class="blog-article-title">La cocina de autor que da alma a cada celebración en Jaén</h3>
+        <p class="blog-article-excerpt">Detrás de cada menú hay una historia. Te contamos cómo nuestra cocina convierte cada celebración en un viaje gastronómico.</p>
+        <div class="blog-article-meta">Mayo 2025</div>
+      </a>
+
+      <a href="https://www.casapalaciosaenzdetejada.com/eventos-de-empresa-en-espacios-singulares-cuando-el-entorno-inspira-en-jaen/" target="_blank" class="blog-article reveal" data-cat="corporativo">
+        <div class="blog-article-img"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2025/04/WhatsApp-Image-2025-05-07-at-17.43.52-3-840x1050.jpeg" alt="Eventos empresa espacios singulares"/></div>
+        <div class="blog-article-cat">Eventos Corporativos</div>
+        <h3 class="blog-article-title">Eventos de empresa en espacios singulares: cuando el entorno inspira en Jaén</h3>
+        <p class="blog-article-excerpt">El espacio donde celebras tu evento corporativo dice mucho de tu empresa. Por qué elegir Casa Palacio marca la diferencia.</p>
+        <div class="blog-article-meta">Mayo 2025</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <div class="section-eyebrow reveal" style="justify-content:center;color:var(--gold-light)">¿Preparado para vivir tu historia?</div>
+  <h2 class="section-title section-title--light reveal reveal-d1" style="margin-bottom:20px">Tu celebración en <em>Casa Palacio</em></h2>
+  <p style="font-family:var(--font-serif);font-style:italic;color:rgba(250,247,240,.7);font-size:1.1rem;margin-bottom:40px;max-width:480px;margin-inline:auto" class="reveal reveal-d2">Consulta disponibilidad sin compromiso y empieza a escribir tu propia historia.</p>
+  <a href="reservas.html" class="btn-primary reveal reveal-d3" style="background:var(--gold);color:var(--green)">Consultar disponibilidad</a>
+</div>
+
+<footer class="cp-footer"><div class="container"><div class="cp-footer-grid"><div><div class="cp-footer-logo">Casa Palacio<span>Sáenz de Tejada</span></div><p class="cp-footer-tagline">"Hay celebraciones que solo se viven una vez, y merecen ser perfectas."</p><div class="cp-footer-social"><a href="https://www.facebook.com/CasaSaenzdeTejadaEventos" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a><a href="https://www.instagram.com/casapalacio_saenzdetejada/" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a></div></div><div class="cp-footer-col"><div class="cp-footer-col-title">Eventos</div><ul><li><a href="bodas.html">Bodas</a></li><li><a href="celebraciones.html">Celebraciones</a></li><li><a href="eventos.html">Eventos Corporativos</a></li></ul></div><div class="cp-footer-col"><div class="cp-footer-col-title">El Palacio</div><ul><li><a href="la-casa.html">La Casa Palacio</a></li><li><a href="blog.html">Blog</a></li><li><a href="reservas.html">Info y Reservas</a></li></ul></div><div class="cp-footer-col"><div class="cp-footer-col-title">Contacto</div><ul><li><a href="reservas.html">Consultar disponibilidad</a></li><li><a href="https://www.instagram.com/casapalacio_saenzdetejada/" target="_blank">@casapalacio_saenzdetejada</a></li><li><a>Andújar, Jaén</a></li></ul></div></div><div class="cp-footer-bottom"><span>© 2026 Casa Palacio Sáenz de Tejada</span><span>Andújar · Jaén · Sierra Morena</span></div></div></footer>
+
+<script>
+const nav=document.getElementById('cpNav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>10),{passive:true});
+document.getElementById('navHamburger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.add('open'));
+document.getElementById('menuClose').addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open'));
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Blog filters
+document.querySelectorAll('.blog-filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.blog-filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.getAttribute('data-cat');
+    document.querySelectorAll('.blog-article').forEach(art => {
+      const artCat = art.getAttribute('data-cat');
+      art.style.opacity = (cat === 'todos' || artCat === cat) ? '1' : '0.15';
+      art.style.pointerEvents = (cat === 'todos' || artCat === cat) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

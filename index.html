@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Casa Palacio Sáenz de Tejada — Celebraciones, Bodas y Eventos en Andújar</title>
+<meta name="description" content="Casa Palacio Sáenz de Tejada. El escenario perfecto para bodas, celebraciones y eventos corporativos. A los pies de Sierra Morena, en Andújar (Jaén)."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Cormorant:ital,wght@1,400;1,500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="cp-styles.css"/>
+<style>
+/* ─── GRAIN ─── */
+body::before {
+  content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
+  opacity:.018;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:300px;
+}
+
+/* ─── NAV WITH LOGO ─── */
+.cp-nav-logo-img { height: 56px; width: auto; display: block; filter: brightness(0) invert(1); transition: filter var(--dur-mid); }
+.cp-nav.scrolled .cp-nav-logo-img { filter: none; }
+
+/* ─── HERO ─── */
+.hero-wrap { position:relative;height:100vh;min-height:680px;overflow:hidden; }
+.hero-parallax-bg {
+  position:absolute;inset:-15%;
+  background-size:cover;background-position:center;
+  background-image:url('https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_1536-r4s07rpzpo4mz4vfk1hqrfxctbfa6rjj003e6cnet4.webp');
+  will-change:transform;
+}
+.hero-parallax-bg::after {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(165deg, rgba(10,22,10,.78) 0%, rgba(10,22,10,.28) 50%, rgba(10,22,10,.72) 100%);
+}
+.hero-content-wrap {
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 var(--gutter) 80px;
+  max-width:calc(var(--container) + var(--gutter)*2);
+  margin-inline:auto;left:0;right:0;
+}
+.hero-eyebrow {
+  font-family:var(--font-sans);font-size:.6rem;font-weight:600;
+  letter-spacing:.38em;text-transform:uppercase;color:var(--gold-light);
+  display:flex;align-items:center;gap:14px;margin-bottom:20px;
+  opacity:0;transform:translateY(20px);
+  animation:fadeUp .8s .3s var(--ease-out) forwards;
+}
+.hero-eyebrow::before { content:'';display:block;width:32px;height:1px;background:var(--gold-light); }
+.hero-title {
+  font-family:var(--font-serif);
+  font-size:clamp(3.5rem,8vw,7.5rem);
+  font-weight:300;line-height:.9;letter-spacing:.01em;
+  color:var(--white);margin-bottom:24px;overflow:hidden;
+}
+.hero-title-line {
+  display:block;overflow:hidden;
+  opacity:0;transform:translateY(80px);
+}
+.hero-title-line:nth-child(1){animation:slideUp 1s .5s var(--ease-out) forwards}
+.hero-title-line:nth-child(2){animation:slideUp 1s .65s var(--ease-out) forwards;font-style:italic;color:var(--gold-light)}
+.hero-sub {
+  font-family:var(--font-serif);font-size:clamp(.95rem,1.5vw,1.2rem);
+  font-weight:300;font-style:italic;
+  color:rgba(250,247,240,.72);max-width:480px;line-height:1.75;margin-bottom:44px;
+  opacity:0;animation:fadeUp .8s .95s var(--ease-out) forwards;
+}
+.hero-actions {
+  display:flex;gap:16px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s 1.1s var(--ease-out) forwards;
+}
+@keyframes fadeUp { to { opacity:1;transform:none; } }
+@keyframes slideUp { to { opacity:1;transform:none; } }
+
+/* Service cards row */
+.hero-service-cards {
+  position:absolute;bottom:0;left:0;right:0;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  opacity:0;animation:fadeUp .8s 1.3s var(--ease-out) forwards;
+}
+.hero-scard {
+  position:relative;overflow:hidden;height:200px;cursor:pointer;
+  border-top:1px solid rgba(255,255,255,.12);
+}
+.hero-scard::before { content:'';position:absolute;inset:0;background:rgba(10,22,10,.45);transition:background var(--dur-mid);z-index:1; }
+.hero-scard:hover::before { background:rgba(10,22,10,.2); }
+.hero-scard img { width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out); }
+.hero-scard:hover img { transform:scale(1.08); }
+.hero-scard-content { position:absolute;inset:0;z-index:2;padding:24px 28px;display:flex;flex-direction:column;justify-content:flex-end; }
+.hero-scard-title { font-family:var(--font-serif);font-size:1.5rem;font-weight:400;color:var(--white);line-height:1; }
+.hero-scard-sub { font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,247,240,.6);margin-top:5px; }
+.hero-scard-arrow {
+  position:absolute;top:20px;right:20px;
+  width:32px;height:32px;border:1px solid rgba(255,255,255,.3);
+  display:flex;align-items:center;justify-content:center;color:var(--white);
+  transition:background var(--dur-fast),border-color var(--dur-fast),transform var(--dur-mid) var(--ease-out);
+}
+.hero-scard:hover .hero-scard-arrow { background:var(--gold);border-color:var(--gold);transform:rotate(-45deg); }
+.hero-scard + .hero-scard { border-left:1px solid rgba(255,255,255,.12); }
+
+/* Scroll indicator */
+.hero-scroll-indicator {
+  position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  opacity:0;animation:fadeUp .8s 1.5s var(--ease-out) forwards;
+}
+.hero-scroll-indicator span {
+  font-family:var(--font-sans);font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(250,247,240,.45);writing-mode:vertical-rl;
+}
+.hero-scroll-line { width:1px;height:60px;background:linear-gradient(180deg,transparent,var(--gold-light));animation:scrollDown 2s 2s ease-in-out infinite; }
+@keyframes scrollDown { 0%{opacity:1;transform:scaleY(1) translateY(0)} 100%{opacity:0;transform:scaleY(.5) translateY(20px)} }
+
+/* ─── LOCATION BAR ─── */
+.location-bar {
+  background:var(--green);padding:18px var(--gutter);
+  display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;
+}
+.location-bar-item {
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--font-sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(250,247,240,.65);
+}
+.location-bar-item svg { color:var(--gold-light);flex-shrink:0; }
+.location-bar-sep { width:1px;height:20px;background:rgba(255,255,255,.15); }
+
+/* ─── REVEAL CLIP ─── */
+.reveal-clip {
+  clip-path:inset(0 100% 0 0);
+  transition:clip-path 1.1s var(--ease-out);
+}
+.reveal-clip.visible { clip-path:inset(0 0% 0 0); }
+
+/* ─── INTRO ─── */
+.intro-grid {
+  display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center;
+}
+.intro-img-stack { position:relative; }
+.intro-main { width:100%;aspect-ratio:4/5;object-fit:cover;display:block; }
+.intro-accent {
+  position:absolute;bottom:-36px;right:-36px;
+  width:52%;aspect-ratio:1;object-fit:cover;
+  border:6px solid var(--cream);
+  box-shadow:0 16px 60px rgba(0,0,0,.14);
+}
+.intro-badge {
+  position:absolute;top:32px;left:-22px;
+  background:var(--gold);color:var(--green);
+  font-family:var(--font-sans);font-size:.58rem;font-weight:600;
+  letter-spacing:.24em;text-transform:uppercase;
+  padding:14px 18px;writing-mode:vertical-rl;transform:rotate(180deg);
+}
+.stat-row { display:flex;gap:40px;margin-top:36px;padding-top:36px;border-top:1px solid var(--border); }
+.stat-item { display:flex;flex-direction:column;gap:4px; }
+.stat-num { font-family:var(--font-serif);font-size:2.4rem;color:var(--green);line-height:1; }
+.stat-label { font-family:var(--font-sans);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted); }
+
+/* ─── MARQUEE ─── */
+.marquee-strip {
+  background:var(--cream-dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:18px 0;overflow:hidden;white-space:nowrap;
+}
+.marquee-track { display:inline-flex;animation:marquee 28s linear infinite; }
+@keyframes marquee { to { transform:translateX(-50%); } }
+.marquee-item {
+  font-family:var(--font-serif);font-size:1rem;font-style:italic;
+  color:var(--text-muted);padding:0 28px;
+  display:inline-flex;align-items:center;gap:28px;
+}
+.marquee-item::after { content:'◆';font-size:.45rem;color:var(--gold);font-style:normal; }
+
+/* ─── COCINA SECTION ─── */
+.cocina-section {
+  position:relative;overflow:hidden;
+  background:var(--ink,#0a160a);
+  min-height:90vh;
+  display:flex;align-items:center;
+}
+.cocina-bg-img {
+  position:absolute;inset:0;
+  background-image:url('https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2025/05/image-16-copia.jpg');
+  background-size:cover;background-position:center;
+  transition:transform .1s linear;
+  will-change:transform;
+}
+.cocina-bg-img::after {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg, rgba(10,22,10,.95) 0%, rgba(10,22,10,.85) 40%, rgba(10,22,10,.4) 100%);
+}
+.cocina-content {
+  position:relative;z-index:2;
+  padding:var(--section-pad) var(--gutter);
+  max-width:calc(var(--container) + var(--gutter)*2);
+  margin-inline:auto;width:100%;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center;
+}
+.cocina-eyebrow {
+  font-family:var(--font-sans);font-size:.6rem;font-weight:600;
+  letter-spacing:.34em;text-transform:uppercase;
+  color:var(--gold-light);margin-bottom:18px;
+  display:flex;align-items:center;gap:12px;
+}
+.cocina-eyebrow::before { content:'';display:block;width:28px;height:1px;background:var(--gold-light); }
+.cocina-title {
+  font-family:var(--font-serif);
+  font-size:clamp(2.8rem,5vw,4.8rem);
+  font-weight:300;line-height:.95;letter-spacing:.01em;
+  color:var(--white);margin-bottom:24px;
+}
+.cocina-title em { display:block;font-style:italic;color:var(--gold-light); }
+.cocina-ornament { display:flex;align-items:center;gap:12px;margin-bottom:24px; }
+.cocina-ornament::after { content:'';display:block;width:60px;height:1px;background:linear-gradient(90deg,var(--gold-light),transparent); }
+.cocina-ornament-diamond { width:7px;height:7px;background:var(--gold-light);transform:rotate(45deg); }
+.cocina-text { font-size:.92rem;line-height:1.9;color:rgba(250,247,240,.72);margin-bottom:16px; }
+.cocina-signature {
+  font-family:var(--font-serif);font-size:1.1rem;font-style:italic;
+  color:var(--gold-light);border-left:2px solid var(--gold-light);
+  padding-left:20px;margin:32px 0;line-height:1.55;
+}
+.cocina-menu-items {
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:36px;
+}
+.cocina-menu-item {
+  padding:20px;border:1px solid rgba(212,175,55,.2);
+  background:rgba(212,175,55,.05);
+  transition:background var(--dur-fast),border-color var(--dur-fast);
+}
+.cocina-menu-item:hover { background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.4); }
+.cocina-menu-item-title { font-family:var(--font-serif);font-size:.95rem;font-weight:500;color:var(--white);margin-bottom:4px; }
+.cocina-menu-item-sub { font-size:.72rem;color:rgba(250,247,240,.5);letter-spacing:.06em; }
+.cocina-right-imgs {
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:300px 200px;gap:4px;
+}
+.cocina-img { overflow:hidden; }
+.cocina-img img { width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out); }
+.cocina-img:hover img { transform:scale(1.06); }
+.cocina-img-main { grid-column:1/3; }
+
+/* ─── OWNER QUOTE ─── */
+.owner-quote-section {
+  background:var(--cream-dark);padding:var(--section-pad) var(--gutter);
+}
+.owner-quote-inner {
+  max-width:900px;margin-inline:auto;
+  display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:center;
+}
+.owner-portrait { position:relative; }
+.owner-portrait img { width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top; }
+.owner-portrait-frame {
+  position:absolute;inset:-10px;border:1px solid var(--gold);
+  pointer-events:none;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+}
+.owner-quote-mark { font-family:var(--font-serif);font-size:8rem;line-height:.6;color:var(--gold);opacity:.2;margin-bottom:-16px; }
+.owner-quote-text {
+  font-family:var(--font-serif);font-size:clamp(1.2rem,2vw,1.65rem);
+  font-style:italic;font-weight:300;color:var(--text);line-height:1.55;margin-bottom:24px;
+}
+.owner-name { font-family:var(--font-sans);font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--green); }
+.owner-role { font-family:var(--font-sans);font-size:.62rem;letter-spacing:.14em;color:var(--text-muted);margin-top:4px; }
+
+/* ─── FEATURES ─── */
+.features-bar {
+  background:var(--green);padding:72px 0;
+}
+.features-bar-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+}
+.feature-bar-item {
+  background:rgba(255,255,255,.04);padding:44px 40px;
+  border-left:1px solid rgba(255,255,255,.08);
+  transition:background var(--dur-fast);cursor:default;
+}
+.feature-bar-item:first-child { border-left:none; }
+.feature-bar-item:hover { background:rgba(255,255,255,.08); }
+.feature-bar-icon { width:40px;height:40px;color:var(--gold-light);margin-bottom:18px; }
+.feature-bar-title { font-family:var(--font-serif);font-size:1.25rem;color:var(--cream);margin-bottom:10px; }
+.feature-bar-text { font-size:.83rem;line-height:1.8;color:rgba(250,247,240,.58); }
+
+/* ─── BODAS ROW ─── */
+.split-row {
+  display:grid;grid-template-columns:1fr 1fr;min-height:600px;
+}
+.split-img { overflow:hidden;position:relative; }
+.split-img img { width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-out); }
+.split-row:hover .split-img img { transform:scale(1.04); }
+.split-content {
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(48px,6vw,96px);
+}
+.split-content--dark { background:var(--green); }
+
+/* ─── GALLERY MOSAIC ─── */
+.mosaic {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:280px 280px;
+  gap:3px;
+}
+.mosaic-cell { overflow:hidden;position:relative;cursor:pointer; }
+.mosaic-cell img { width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out); }
+.mosaic-cell:hover img { transform:scale(1.07); }
+.mosaic-cell::after { content:'';position:absolute;inset:0;background:rgba(10,22,10,.0);transition:background var(--dur-mid); }
+.mosaic-cell:hover::after { background:rgba(10,22,10,.15); }
+.mc-1{grid-column:1/3;grid-row:1/2}
+.mc-2{grid-column:3/4;grid-row:1/2}
+.mc-3{grid-column:4/5;grid-row:1/2}
+.mc-4{grid-column:1/2;grid-row:2/3}
+.mc-5{grid-column:2/4;grid-row:2/3}
+.mc-6{grid-column:4/5;grid-row:2/3}
+
+/* ─── BLOG ─── */
+.blog-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:40px; }
+.blog-c { display:flex;flex-direction:column;gap:0; }
+.blog-c-img { aspect-ratio:3/2;overflow:hidden;margin-bottom:20px; }
+.blog-c-img img { width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out); }
+.blog-c:hover .blog-c-img img { transform:scale(1.05); }
+.blog-c-cat { font-family:var(--font-sans);font-size:.58rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px; }
+.blog-c-title { font-family:var(--font-serif);font-size:1.1rem;font-weight:400;line-height:1.35;color:var(--text);margin-bottom:12px;transition:color var(--dur-fast); }
+.blog-c:hover .blog-c-title { color:var(--green); }
+.blog-c-date { font-family:var(--font-sans);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);display:flex;align-items:center;gap:8px; }
+.blog-c-date::before { content:'';display:block;width:16px;height:1px;background:var(--gold); }
+
+/* ─── FOOTER LOGO ─── */
+.footer-logo-img { height:52px;width:auto;display:block;filter:brightness(0) invert(1);opacity:.85;margin-bottom:16px; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1200px){ .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto;} .mc-1,.mc-2,.mc-3,.mc-4,.mc-5,.mc-6{grid-column:auto;grid-row:auto;height:260px;} }
+@media(max-width:1024px){ .intro-grid{grid-template-columns:1fr;}.intro-accent{display:none;}.cocina-content{grid-template-columns:1fr;}.owner-quote-inner{grid-template-columns:1fr;}.owner-portrait{max-width:300px;}.split-row{grid-template-columns:1fr;min-height:auto;}.split-img{min-height:360px;}.features-bar-grid{grid-template-columns:1fr;}.blog-grid{grid-template-columns:1fr 1fr;} }
+@media(max-width:768px){ .hero-service-cards{display:none;}.hero-content-wrap{padding-bottom:60px;}.location-bar{gap:24px;}.owner-portrait{display:none;}.blog-grid{grid-template-columns:1fr;}.split-content{padding:40px 32px;} }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="cp-nav" id="cpNav">
+  <a href="index.html" class="cp-nav-logo" aria-label="Casa Palacio inicio">
+    <img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2023/05/width_800-2.webp" alt="Casa Palacio Sáenz de Tejada" class="cp-nav-logo-img"/>
+  </a>
+  <ul class="cp-nav-links">
+    <li><a href="celebraciones.html">Celebraciones</a></li>
+    <li><a href="bodas.html">Bodas</a></li>
+    <li><a href="eventos.html">Eventos Corporativos</a></li>
+    <li><a href="la-casa.html">La Casa Palacio</a></li>
+    <li><a href="reservas.html" class="cp-nav-cta">Reservas</a></li>
+  </ul>
+  <button class="cp-nav-hamburger" id="navHamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="cp-mobile-menu" id="mobileMenu">
+  <button class="cp-mobile-menu-close" id="menuClose">✕</button>
+  <a href="celebraciones.html">Celebraciones</a>
+  <a href="bodas.html">Bodas</a>
+  <a href="eventos.html">Eventos</a>
+  <a href="la-casa.html">La Casa Palacio</a>
+  <a href="reservas.html">Reservas</a>
+</div>
+
+<!-- ── HERO ── -->
+<div class="hero-wrap">
+  <div class="hero-parallax-bg" id="heroBg"></div>
+
+  <div class="hero-content-wrap">
+    <p class="hero-eyebrow">Andújar · Jaén · Sierra Morena</p>
+    <h1 class="hero-title">
+      <span class="hero-title-line">Un lugar con alma</span>
+      <span class="hero-title-line">para lo irrepetible</span>
+    </h1>
+    <p class="hero-sub">Arquitectura señorial del siglo XIX, jardines centenarios y alta cocina de autor. El escenario donde los mejores momentos se convierten en recuerdos eternos.</p>
+    <div class="hero-actions">
+      <a href="reservas.html" class="btn-primary">Consultar disponibilidad</a>
+      <a href="la-casa.html" class="btn-outline btn-outline--light">Descubrir el palacio</a>
+    </div>
+  </div>
+
+  <nav class="hero-service-cards" aria-label="Tipos de evento">
+    <a href="celebraciones.html" class="hero-scard">
+      <img src="https://casapalaciosaenzdetejada.com/wp-content/uploads/2025/06/CELEBRACION.jpg" alt="Celebraciones" loading="lazy"/>
+      <div class="hero-scard-content">
+        <div>
+          <div class="hero-scard-title">Celebraciones</div>
+          <div class="hero-scard-sub">Comuniones · Cumpleaños · Aniversarios</div>
+        </div>
+      </div>
+      <div class="hero-scard-arrow">
+        <svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5h10M6 1l5 4-5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </a>
+    <a href="bodas.html" class="hero-scard">
+      <img src="https://casapalaciosaenzdetejada.com/wp-content/uploads/2025/09/480531146_635463165660244_6524124760126773500_n.-copia.jpg" alt="Bodas" loading="lazy"/>
+      <div class="hero-scard-content">
+        <div>
+          <div class="hero-scard-title">Bodas</div>
+          <div class="hero-scard-sub">Ceremonia · Cóctel · Banquete · Fiesta</div>
+        </div>
+      </div>
+      <div class="hero-scard-arrow">
+        <svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5h10M6 1l5 4-5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </a>
+    <a href="eventos.html" class="hero-scard">
+      <img src="https://casapalaciosaenzdetejada.com/wp-content/uploads/2025/07/54608903099_affb7a0675_b.jpg" alt="Eventos Corporativos" loading="lazy"/>
+      <div class="hero-scard-content">
+        <div>
+          <div class="hero-scard-title">Eventos Corporativos</div>
+          <div class="hero-scard-sub">Reuniones · Teambuilding · Cenas</div>
+        </div>
+      </div>
+      <div class="hero-scard-arrow">
+        <svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5h10M6 1l5 4-5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </a>
+  </nav>
+
+  <div class="hero-scroll-indicator">
+    <span>Descubrir</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</div>
+
+<!-- ── LOCATION BAR ── -->
+<div class="location-bar">
+  <div class="location-bar-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Andújar, Jaén
+  </div>
+  <div class="location-bar-sep"></div>
+  <div class="location-bar-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/></svg>
+    Palacio del Siglo XIX
+  </div>
+  <div class="location-bar-sep"></div>
+  <div class="location-bar-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+    Hasta 200 invitados
+  </div>
+  <div class="location-bar-sep"></div>
+  <div class="location-bar-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    Exclusividad total · Un evento al día
+  </div>
+  <div class="location-bar-sep"></div>
+  <div class="location-bar-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>
+    Cocina de autor propia
+  </div>
+</div>
+
+<!-- ── INTRO ── -->
+<section style="padding:var(--section-pad) 0;background:var(--cream)">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-img-stack reveal">
+        <img class="intro-main" src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_600-rmaq46ek6i3bkxqs7jv86rnzwfpklf52fs913t4ibc.jpeg" alt="Interior Casa Palacio"/>
+        <img class="intro-accent" src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_791-rmaq4jkau6lc3h7o2pk05ocg7twpl6lb5ldttokzw8.jpg" alt="Salón histórico" loading="lazy"/>
+        <div class="intro-badge">Desde 1900</div>
+      </div>
+      <div class="reveal reveal-d1">
+        <div class="section-eyebrow">Casa Palacio Sáenz de Tejada</div>
+        <h2 class="section-title" style="margin-bottom:18px">El escenario perfecto<br>para vivir algo <em>único</em></h2>
+        <div class="ornament"><div class="ornament-diamond"></div></div>
+        <p class="section-subtitle" style="margin-bottom:22px">A los pies de Sierra Morena, su arquitectura señorial, sus jardines centenarios y su cocina de autor convierten cada evento en una experiencia que no se olvida.</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--text-muted);margin-bottom:36px">Nuestro equipo acompaña cada detalle con mimo para que el desarrollo del evento sea perfecto. Elegancia, naturaleza y exclusividad, en un espacio que se adapta a cualquier estación del año.</p>
+        <div class="stat-row">
+          <div class="stat-item"><div class="stat-num" data-target="100">0</div><div class="stat-label">Años de historia</div></div>
+          <div class="stat-item"><div class="stat-num" data-target="200">0</div><div class="stat-label">Invitados máx.</div></div>
+          <div class="stat-item"><div class="stat-num" data-target="1">0</div><div class="stat-label">Evento al día</div></div>
+        </div>
+        <div style="margin-top:36px">
+          <a href="la-casa.html" class="btn-ghost">Conoce la historia <svg width="16" height="10" viewBox="0 0 16 10" fill="none" style="display:inline-block;vertical-align:middle;margin-left:4px"><path d="M1 5h14M10 1l5 4-5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Ceremonias íntimas</span>
+    <span class="marquee-item">Jardines centenarios</span>
+    <span class="marquee-item">Alta cocina de autor</span>
+    <span class="marquee-item">Salones señoriales</span>
+    <span class="marquee-item">Sierra Morena</span>
+    <span class="marquee-item">Suite nupcial</span>
+    <span class="marquee-item">Exclusividad total</span>
+    <span class="marquee-item">Gastronomía andaluza</span>
+    <span class="marquee-item">Ceremonias íntimas</span>
+    <span class="marquee-item">Jardines centenarios</span>
+    <span class="marquee-item">Alta cocina de autor</span>
+    <span class="marquee-item">Salones señoriales</span>
+    <span class="marquee-item">Sierra Morena</span>
+    <span class="marquee-item">Suite nupcial</span>
+    <span class="marquee-item">Exclusividad total</span>
+    <span class="marquee-item">Gastronomía andaluza</span>
+  </div>
+</div>
+
+<!-- ── COCINA DE AUTOR ── -->
+<section class="cocina-section" id="cocinaSec">
+  <div class="cocina-bg-img" id="cocinaBg"></div>
+  <div class="cocina-content">
+    <div class="reveal">
+      <div class="cocina-eyebrow">Cocina de autor</div>
+      <h2 class="cocina-title">
+        Sabores que se<br><em>convierten en recuerdos</em>
+      </h2>
+      <div class="cocina-ornament"><div class="cocina-ornament-diamond"></div></div>
+      <p class="cocina-text">Nuestra cocina, dirigida por nuestro chef ejecutivo, combina tradición andaluza y creatividad contemporánea, utilizando siempre productos locales de la máxima calidad.</p>
+      <p class="cocina-text">Cada menú se diseña a medida, buscando sorprender, emocionar y deleitar a todos los invitados. Porque la memoria de un gran día también se construye a través de los sabores que lo acompañan.</p>
+      <blockquote class="cocina-signature">
+        "Creemos que la memoria de un gran día también se construye a través de los sabores que lo acompañan."
+      </blockquote>
+      <div class="cocina-menu-items">
+        <div class="cocina-menu-item"><div class="cocina-menu-item-title">Menú degustación</div><div class="cocina-menu-item-sub">Productos locales · Técnica de autor</div></div>
+        <div class="cocina-menu-item"><div class="cocina-menu-item-title">Cóctel de bienvenida</div><div class="cocina-menu-item-sub">Aperitivos · Maridaje · Creatividad</div></div>
+        <div class="cocina-menu-item"><div class="cocina-menu-item-title">Banquete nupcial</div><div class="cocina-menu-item-sub">Hasta 200 comensales</div></div>
+        <div class="cocina-menu-item"><div class="cocina-menu-item-title">Menú a medida</div><div class="cocina-menu-item-sub">Cada celebración, única</div></div>
+      </div>
+      <a href="reservas.html" class="btn-primary" style="background:var(--gold);color:var(--green)">Pedir información de menús</a>
+    </div>
+    <div class="cocina-right-imgs reveal reveal-d2">
+      <div class="cocina-img cocina-img-main">
+        <img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_640-rmaq4fsy2ug6t1d4onxhvpaluaf8qe6dt2rvwkqkl4.jpg" alt="Cocina de autor Casa Palacio" loading="lazy"/>
+      </div>
+      <div class="cocina-img">
+        <img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_700-rmaq4gqs9ohh4nbrj6c4g722foaly3a457fddup6ew.webp" alt="Cóctel" loading="lazy"/>
+      </div>
+      <div class="cocina-img">
+        <img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_800-1-rmaq4o9hscrrpj0ub9l5055r6r9jno3yu8n982e114.jpg" alt="Banquete" loading="lazy"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<div class="features-bar">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px" class="reveal">
+      <div class="section-eyebrow" style="justify-content:center;color:var(--gold-light)">Por qué elegirnos</div>
+      <h2 class="section-title section-title--light">Tres pilares de <em style="color:var(--gold-light)">una experiencia</em></h2>
+    </div>
+    <div class="features-bar-grid">
+      <div class="feature-bar-item reveal">
+        <div class="feature-bar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path d="M9 22V12h6v10"/></svg></div>
+        <div class="feature-bar-title">Habitaciones con historia</div>
+        <p class="feature-bar-text">Habitaciones históricas, recientemente reformadas. Techos altos, suelos de época, confort contemporáneo. Despertar en el palacio es parte de la experiencia.</p>
+      </div>
+      <div class="feature-bar-item reveal reveal-d1">
+        <div class="feature-bar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 22V12"/><path d="M20 7s-2-1-8-1-8 1-8 1v4s2 2 8 2 8-2 8-2V7z"/><path d="M4 11v4s2 2 8 2 8-2 8-2v-4"/><path d="M4 15v3s2 2 8 2 8-2 8-2v-3"/></svg></div>
+        <div class="feature-bar-title">Jardines centenarios</div>
+        <p class="feature-bar-text">Cipreses, rosales y naturaleza desbordante. Nuestros jardines no son solo un escenario: son parte viva de los recuerdos. El cóctel al atardecer es indescriptible.</p>
+      </div>
+      <div class="feature-bar-item reveal reveal-d2">
+        <div class="feature-bar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+        <div class="feature-bar-title">Alta cocina de autor</div>
+        <p class="feature-bar-text">No hablamos de sabores, sino de emociones servidas a la mesa. Menús diseñados a medida, con ingredientes de temporada y técnica contemporánea.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BODAS ── -->
+<div class="split-row reveal">
+  <div class="split-img">
+    <img src="https://casapalaciosaenzdetejada.com/wp-content/uploads/2025/09/480531146_635463165660244_6524124760126773500_n.-copia.jpg" alt="Bodas Casa Palacio"/>
+  </div>
+  <div class="split-content">
+    <div class="section-eyebrow">Bodas</div>
+    <h2 class="section-title" style="margin-bottom:16px">El lujo de casarse en un lugar <em>que lo tiene todo</em></h2>
+    <div class="ornament"><div class="ornament-diamond"></div></div>
+    <p style="font-size:.88rem;line-height:1.85;color:var(--text-muted);margin-bottom:36px">Ceremonia, cóctel, banquete y fiesta. Todo en un único y exclusivo escenario hasta 200 invitados. Cocina propia de autor y alojamiento en el propio palacio.</p>
+    <a href="bodas.html" class="btn-primary">Descubrir bodas</a>
+  </div>
+</div>
+
+<!-- ── EVENTOS ── -->
+<div class="split-row reveal">
+  <div class="split-content split-content--dark" style="order:-1">
+    <div class="section-eyebrow" style="color:var(--gold-light)">Eventos Corporativos</div>
+    <h2 class="section-title section-title--light" style="margin-bottom:16px">Cuando el entorno <em>inspira e impulsa</em></h2>
+    <div class="ornament"><div class="ornament-diamond"></div></div>
+    <p style="font-size:.88rem;line-height:1.85;color:rgba(250,247,240,.65);margin-bottom:36px">Reuniones de dirección, presentaciones, teambuilding, cenas de empresa. Un espacio que marca la diferencia y que vuestro equipo recordará siempre.</p>
+    <a href="eventos.html" class="btn-outline btn-outline--light">Ver eventos corporativos</a>
+  </div>
+  <div class="split-img">
+    <img src="https://casapalaciosaenzdetejada.com/wp-content/uploads/2025/07/54608903099_affb7a0675_b.jpg" alt="Eventos Corporativos"/>
+  </div>
+</div>
+
+<!-- ── OWNER QUOTE ── -->
+<section class="owner-quote-section">
+  <div class="container">
+    <div class="owner-quote-inner">
+      <div class="owner-portrait reveal">
+        <img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_800-3-rmaq4q5660uccqy40aee54oodj0a32bfihy86mb8oo.jpeg" alt="Fernando Sáenz de Tejada"/>
+        <div class="owner-portrait-frame"></div>
+      </div>
+      <div class="reveal reveal-d1">
+        <div class="owner-quote-mark">"</div>
+        <blockquote class="owner-quote-text">Casa Palacio Sáenz de Tejada no es solo un lugar: es un sueño compartido. Cada rincón, cada árbol, cada piedra guarda una historia que merece ser contada. Nuestra misión es que quienes cruzáis estas puertas encontréis mucho más que un espacio: encontréis un hogar para vuestros mejores recuerdos.</blockquote>
+        <div class="owner-name">Fernando Sáenz de Tejada</div>
+        <div class="owner-role">Propietario · Casa Palacio Sáenz de Tejada</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALERÍA MOSAICO ── -->
+<section style="padding:var(--section-pad) 0;background:var(--cream-dark)">
+  <div class="container" style="margin-bottom:40px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px" class="reveal">
+      <div><div class="section-eyebrow">Galería</div><h2 class="section-title">Cada rincón, <em>una historia</em></h2></div>
+      <a href="la-casa.html" class="btn-ghost" style="padding-bottom:4px">Ver el palacio <svg width="14" height="9" viewBox="0 0 14 9" fill="none" style="display:inline-block;vertical-align:middle"><path d="M1 4.5h12M8 1l5 3.5L8 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+    </div>
+  </div>
+  <div class="mosaic container">
+    <div class="mosaic-cell mc-1 reveal"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_791-rmaq4jkau6lc3h7o2pk05ocg7twpl6lb5ldttokzw8.jpg" alt="Salón" loading="lazy"/></div>
+    <div class="mosaic-cell mc-2 reveal reveal-d1"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_479-rmaq41pd8bwvyvxlyzu3cauoxicqixmer4zlpfbh6g.webp" alt="Jardines" loading="lazy"/></div>
+    <div class="mosaic-cell mc-3 reveal reveal-d2"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_700-rmaq4gqs9ohh4nbrj6c4g722foaly3a457fddup6ew.webp" alt="Cóctel" loading="lazy"/></div>
+    <div class="mosaic-cell mc-4 reveal"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_745-rmaq4homgiirg9aedoqr0otj125z5sduhc2uv4ns8o.webp" alt="Ceremonia" loading="lazy"/></div>
+    <div class="mosaic-cell mc-5 reveal reveal-d1"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2025/05/28342490-261a-429f-a4ae-26363eaf7b53-copia-2.jpg" alt="Equipo" loading="lazy"/></div>
+    <div class="mosaic-cell mc-6 reveal reveal-d2"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/elementor/thumbs/width_800-1-rmaq4o9hscrrpj0ub9l5055r6r9jno3yu8n982e114.jpg" alt="Fiesta" loading="lazy"/></div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<div class="cta-banner">
+  <div class="section-eyebrow reveal" style="justify-content:center;color:var(--gold-light)">Haz realidad tu celebración</div>
+  <h2 class="section-title section-title--light reveal reveal-d1" style="margin-bottom:20px">¿Listo para vivir algo <em>verdaderamente especial?</em></h2>
+  <p style="font-family:var(--font-serif);font-style:italic;color:rgba(250,247,240,.7);font-size:1.1rem;margin-bottom:40px;max-width:520px;margin-inline:auto" class="reveal reveal-d2">Consulta disponibilidad sin compromiso. Nuestro equipo te acompañará desde el primer momento hasta el último detalle.</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap" class="reveal reveal-d3">
+    <a href="reservas.html" class="btn-primary" style="background:var(--gold);color:var(--green)">Consultar disponibilidad</a>
+    <a href="la-casa.html" class="btn-outline btn-outline--light">Conocer el palacio</a>
+  </div>
+</div>
+
+<!-- ── BLOG ── -->
+<section style="padding:var(--section-pad) 0;background:var(--cream)">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:52px;gap:20px;flex-wrap:wrap" class="reveal">
+      <div><div class="section-eyebrow">Blog</div><h2 class="section-title">Historias de <em>Casa Palacio</em></h2></div>
+      <a href="blog.html" class="btn-ghost">Ver todos <svg width="14" height="9" viewBox="0 0 14 9" fill="none" style="display:inline-block;vertical-align:middle"><path d="M1 4.5h12M8 1l5 3.5L8 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+    </div>
+    <div class="blog-grid">
+      <a href="https://www.casapalaciosaenzdetejada.com/bodas-en-andujar-2026/" target="_blank" class="blog-c reveal">
+        <div class="blog-c-img"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2025/10/Bodas-en-Andujar_2026-840x1050.jpg" alt="Bodas 2026" loading="lazy"/></div>
+        <div class="blog-c-cat">Bodas</div>
+        <h3 class="blog-c-title">Bodas en Andújar 2026: el año de tu gran historia</h3>
+        <div class="blog-c-date">Octubre 2025</div>
+      </a>
+      <a href="https://www.casapalaciosaenzdetejada.com/la-cocina-de-autor-que-da-alma-a-cada-celebracion-en-jaen/" target="_blank" class="blog-c reveal reveal-d1">
+        <div class="blog-c-img"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2025/04/WhatsApp-Image-2025-05-07-at-17.43.52-1-840x1050.jpeg" alt="Cocina de autor" loading="lazy"/></div>
+        <div class="blog-c-cat">Gastronomía</div>
+        <h3 class="blog-c-title">La cocina de autor que da alma a cada celebración en Jaén</h3>
+        <div class="blog-c-date">Mayo 2025</div>
+      </a>
+      <a href="https://www.casapalaciosaenzdetejada.com/blog-espacios-profesionales-eventos-corporativos-jaen/" target="_blank" class="blog-c reveal reveal-d2">
+        <div class="blog-c-img"><img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2025/07/unnamed-1-840x1050.png" alt="Eventos corporativos" loading="lazy"/></div>
+        <div class="blog-c-cat">Eventos Corporativos</div>
+        <h3 class="blog-c-title">Espacios profesionales para eventos corporativos en Jaén</h3>
+        <div class="blog-c-date">Julio 2025</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="cp-footer">
+  <div class="container">
+    <div class="cp-footer-grid">
+      <div>
+        <img src="https://www.casapalaciosaenzdetejada.com/wp-content/uploads/2023/05/width_800-2.webp" alt="Casa Palacio Sáenz de Tejada" class="footer-logo-img"/>
+        <p class="cp-footer-tagline">"Hay celebraciones que solo se viven una vez, y merecen ser perfectas."</p>
+        <div class="cp-footer-social">
+          <a href="https://www.facebook.com/CasaSaenzdeTejadaEventos" target="_blank" rel="noopener" title="Facebook">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/casapalacio_saenzdetejada/" target="_blank" rel="noopener" title="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="cp-footer-col"><div class="cp-footer-col-title">Eventos</div><ul><li><a href="bodas.html">Bodas</a></li><li><a href="celebraciones.html">Celebraciones</a></li><li><a href="eventos.html">Eventos Corporativos</a></li></ul></div>
+      <div class="cp-footer-col"><div class="cp-footer-col-title">El Palacio</div><ul><li><a href="la-casa.html">La Casa Palacio</a></li><li><a href="blog.html">Blog</a></li><li><a href="reservas.html">Info y Reservas</a></li></ul></div>
+      <div class="cp-footer-col"><div class="cp-footer-col-title">Contacto</div><ul><li><a href="reservas.html">Consultar disponibilidad</a></li><li><a href="https://casapalaciosaenzdetejada.com/wp-content/uploads/2025/10/DOSSIER_CASAPALACIO-2026.pdf" target="_blank">Dossier 2026</a></li><li><a href="https://www.instagram.com/casapalacio_saenzdetejada/" target="_blank">@casapalacio_saenzdetejada</a></li></ul></div>
+    </div>
+    <div class="cp-footer-bottom">
+      <span>© 2026 Casa Palacio Sáenz de Tejada · Todos los derechos reservados</span>
+      <span>Andújar · Jaén · Sierra Morena</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Navbar scroll
+const nav = document.getElementById('cpNav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+
+// ── Mobile menu
+document.getElementById('navHamburger').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+document.getElementById('menuClose').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+
+// ── Reveal on scroll
+const revObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); }});
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal, .reveal-clip').forEach(el => revObs.observe(el));
+
+// ── Parallax hero
+const heroBg = document.getElementById('heroBg');
+window.addEventListener('scroll', () => {
+  if (heroBg) heroBg.style.transform = `translateY(${window.scrollY * 0.35}px)`;
+}, { passive: true });
+
+// ── Counters
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseInt(el.dataset.target, 10);
+    const dur = 1400; const start = performance.now();
+    function tick(ts) {
+      const p = Math.min((ts - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(ease * target);
+      if (p < 1) requestAnimationFrame(tick); else el.textContent = target;
+    }
+    requestAnimationFrame(tick);
+    counterObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => counterObs.observe(el));
+</script>
+</body>
+</html>
